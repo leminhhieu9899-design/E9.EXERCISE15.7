@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bài tập tương tác - Tiếng Anh lớp 9</title>
+    <meta
+      name="description"
+      content="Bài tập tương tác ôn thi vào lớp 10 môn Tiếng Anh, có chấm điểm và gửi kết quả cho giáo viên."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <span class="tile tile-a">A</span>
+          <span class="tile tile-b">10</span>
+          <span class="tile tile-c">OK</span>
+          <span class="line line-one"></span>
+          <span class="line line-two"></span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Ôn thi vào lớp 10 THPT</p>
+          <h1>Bài luyện tập Tiếng Anh</h1>
+          <p>
+            Bài làm trực tiếp trên web, giới hạn 45 phút, chấm điểm tự động và
+            tạo báo cáo gửi giáo viên.
+          </p>
+        </div>
+        <div class="status-panel" aria-label="Trạng thái bài làm">
+          <div>
+            <span class="status-label">Thời gian</span>
+            <strong id="timer">45:00</strong>
+          </div>
+          <div>
+            <span class="status-label">Đã làm</span>
+            <strong><span id="answeredCount">0</span>/50</strong>
+          </div>
+          <div>
+            <span class="status-label">Rời tab</span>
+            <strong id="tabSwitchCount">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="start-panel" id="startPanel" aria-labelledby="startTitle">
+          <div>
+            <p class="section-kicker">Thông tin học sinh</p>
+            <h2 id="startTitle">Nhập thông tin để bắt đầu làm bài</h2>
+            <p class="muted">
+              Sau khi bấm bắt đầu, đồng hồ 45 phút sẽ chạy. Hệ thống sẽ cảnh
+              báo và ghi lại số lần học sinh rời khỏi tab trong lúc làm bài.
+            </p>
+          </div>
+
+          <form class="student-form" id="studentForm">
+            <label>
+              Họ và tên học sinh
+              <input
+                id="studentName"
+                name="studentName"
+                autocomplete="name"
+                placeholder="Ví dụ: Nguyễn Minh Anh"
+                required
+              />
+            </label>
+            <label>
+              Lớp
+              <input
+                id="studentClass"
+                name="studentClass"
+                placeholder="Ví dụ: 9A"
+                required
+              />
+            </label>
+            <button class="primary-button" type="submit">Bắt đầu làm bài</button>
+          </form>
+        </section>
+
+        <form id="quizForm" class="quiz-form hidden" autocomplete="off">
+          <div class="quiz-toolbar">
+            <div>
+              <p class="section-kicker">Đề ôn thi Tiếng Anh Thanh Hóa</p>
+              <h2>Bài làm của học sinh</h2>
+            </div>
+            <button class="submit-button" type="submit">Nộp bài</button>
+          </div>
+
+          <div id="questionList" class="question-list"></div>
+        </form>
+
+        <section class="result-panel hidden" id="resultPanel" aria-live="polite">
+          <div class="result-head">
+            <div>
+              <p class="section-kicker">Kết quả bài làm</p>
+              <h2 id="resultTitle">Đã chấm điểm</h2>
+            </div>
+            <div class="score-badge">
+              <span>Điểm</span>
+              <strong id="scoreValue">0.0</strong>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="metric correct">
+              <span>Số câu đúng</span>
+              <strong id="correctValue">0</strong>
+            </div>
+            <div class="metric wrong">
+              <span>Số câu sai</span>
+              <strong id="wrongValue">0</strong>
+            </div>
+            <div class="metric">
+              <span>Số lần rời tab</span>
+              <strong id="tabValue">0</strong>
+            </div>
+            <div class="metric">
+              <span>Thời gian làm</span>
+              <strong id="timeUsedValue">0 phút</strong>
+            </div>
+          </div>
+
+          <div class="teacher-box">
+            <div>
+              <h3>Gửi kết quả cho giáo viên</h3>
+              <p>
+                Email giáo viên đã được cố định:
+                <strong>leminhhieu9899@gmail.com</strong>. Nút bên dưới sẽ mở
+                ứng dụng email với nội dung báo cáo đã điền sẵn.
+              </p>
+            </div>
+            <div class="teacher-actions">
+              <a class="mail-button" id="mailButton" href="#">Gửi email kết quả</a>
+              <button class="ghost-button" id="copyReportButton" type="button">
+                Sao chép báo cáo
+              </button>
+            </div>
+          </div>
+
+          <details class="review-panel" open>
+            <summary>Xem lại từng câu</summary>
+            <div id="reviewList" class="review-list"></div>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast hidden" id="tabToast" role="alert">
+      <strong>Cảnh báo rời tab</strong>
+      <span id="tabToastMessage">Hệ thống đã ghi nhận 1 lần rời khỏi bài làm.</span>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
